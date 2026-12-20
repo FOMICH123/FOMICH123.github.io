@@ -7,7 +7,7 @@
   <!-- ОСНОВНЫЕ SEO-ТЕГИ ДЛЯ ЯНДЕКСА И GOOGLE -->
   <title>Гастробар «ЛЕТО» в Александрове — Кафе, Летний Шатёр и Авторская Кухня</title>
   <meta name="description" content="Гастробар ЛЕТО (Александров, СНТ Светлый пригород, Центральный проезд, д. 2) — теперь лето в городе всегда! Панорамное кафе, аренда шатра для банкетов и свадеб, римская пицца, паста и авторская кухня. Бронь: +7 (910) 177-33-03, +7 (910) 173-33-03." />
-  <meta name="keywords" content="гастробар лето, гастробар лето александров, кафе александров, ресторан александров, шатер для свадьбы александров, банкетный зал александров, терем 33 кафе, светлый пригород кафе, римская пицца александров" />
+  <meta name="keywords" content="гастробар лето, гастробар лето александров, кафе александров, ресторан александров, шатер для свадьбы александров, банкетный зал александров, терем 33 кафе, светлый пригород кафе, римская пицца александров, новогодний корпоратив александров, корпоратив в кафе александров, где отметить новый год александров" />
   <meta name="robots" content="index, follow" />
   <meta name="author" content="Гастробар ЛЕТО" />
   
@@ -196,6 +196,58 @@
     .price-num {
       font-variant-numeric: tabular-nums;
     }
+
+    /* ❄ НОВОГОДНЯЯ АКЦИЯ: снежный фон, рамка афиши, плавное появление */
+    .snow-field {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .snow-field span {
+      position: absolute;
+      top: -12%;
+      border-radius: 9999px;
+      background: rgba(234, 228, 220, 0.55);
+      box-shadow: 0 0 8px rgba(234, 228, 220, 0.35);
+      animation-name: snow-fall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+      will-change: transform;
+    }
+    @keyframes snow-fall {
+      0%   { transform: translate3d(0, -12vh, 0); opacity: 0; }
+      12%  { opacity: 0.85; }
+      85%  { opacity: 0.55; }
+      100% { transform: translate3d(28px, 105vh, 0); opacity: 0; }
+    }
+
+    .corp-poster-frame {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 169, 77, 0.14) 0%, transparent 62%),
+        linear-gradient(160deg, #1E211C 0%, #131512 100%);
+    }
+
+    /* Появление блока включается только скриптом: без JS текст остаётся видимым */
+    html.js-reveal .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    html.js-reveal .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .snow-field span { animation: none; opacity: 0; }
+      html.js-reveal .reveal-on-scroll,
+      html.js-reveal .reveal-on-scroll.is-visible {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
   </style>
 </head>
 <body class="bg-leto-bg text-leto-linen font-sans antialiased selection:bg-leto-olive selection:text-white overflow-x-hidden">
@@ -280,12 +332,14 @@
       </a>
 
       <!-- Меню -->
-      <nav class="hidden lg:flex items-center gap-8 text-[11px] font-medium tracking-[0.18em] uppercase text-leto-sand/80" aria-label="Основная навигация">
+      <nav class="hidden lg:flex items-center gap-5 xl:gap-8 text-[10px] xl:text-[11px] font-medium tracking-[0.12em] xl:tracking-[0.18em] uppercase text-leto-sand/80" aria-label="Основная навигация">
         <a href="#atmosphere" class="hover:text-leto-neon transition-colors">Атмосфера</a>
-        <a href="#signature" class="hover:text-leto-neon transition-colors">Акценты кухни</a>
         <a href="#menu-section" onclick="switchMenuSheet('kitchen')" class="hover:text-leto-neon transition-colors">Меню кухни</a>
         <a href="#menu-section" onclick="switchMenuSheet('bar')" class="text-leto-neon hover:text-white transition-colors">Напитки</a>
         <a href="#spaces" class="hover:text-leto-neon transition-colors">Кафе и Шатёр</a>
+        <a href="#corporate" class="text-leto-neon hover:text-white transition-colors inline-flex items-center gap-1.5">
+          <span aria-hidden="true">❄</span><span>Корпоративы</span>
+        </a>
         <a href="#contacts" class="hover:text-leto-neon transition-colors">Контакты</a>
       </nav>
 
@@ -308,6 +362,7 @@
     <!-- Мобильное меню -->
     <div id="mobile-nav" class="hidden lg:hidden bg-leto-surface border-b border-leto-sand/15 px-6 py-6 space-y-4 text-xs uppercase tracking-[0.2em] text-leto-sand">
       <a href="#atmosphere" onclick="toggleMobileNav()" class="block py-1 hover:text-white">Атмосфера и зал</a>
+      <a href="#corporate" onclick="toggleMobileNav()" class="block py-1 text-leto-neon font-semibold">❄ Новогодние корпоративы</a>
       <a href="#signature" onclick="toggleMobileNav()" class="block py-1 hover:text-white">Акценты кухни</a>
       <a href="#menu-section" onclick="switchMenuSheet('kitchen'); toggleMobileNav()" class="block py-1 text-leto-neon font-semibold">Меню кухни</a>
       <a href="#menu-section" onclick="switchMenuSheet('bar'); toggleMobileNav()" class="block py-1 text-leto-neon font-semibold">Напитки</a>
@@ -384,6 +439,23 @@
         </div>
       </div>
     </section>
+
+    <!-- ПРОМО-ПОЛОСА: НОВОГОДНИЕ КОРПОРАТИВЫ -->
+    <a href="#corporate" class="group relative block bg-gradient-to-r from-leto-olive/45 via-leto-card to-leto-oak/35 border-y border-leto-sand/20 overflow-hidden">
+      <span class="absolute inset-0 bg-[linear-gradient(90deg,transparent,rgba(255,169,77,0.16),transparent)] -translate-x-full group-hover:translate-x-full transition-transform duration-[1400ms] ease-out" aria-hidden="true"></span>
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="text-leto-neon text-sm shrink-0" aria-hidden="true">❄</span>
+          <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] sm:tracking-[0.26em] text-leto-linen truncate">
+            Новогодние корпоративы — бронирование открыто
+          </span>
+        </div>
+        <span class="shrink-0 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-leto-neon inline-flex items-center gap-2">
+          Подробнее
+          <span class="group-hover:translate-x-1 transition-transform duration-300" aria-hidden="true">→</span>
+        </span>
+      </div>
+    </a>
 
     <!-- 4. АТМОСФЕРА И ИНТЕРЬЕР -->
     <section id="atmosphere" class="py-24 bg-leto-bg relative border-t border-leto-sand/10">
@@ -705,7 +777,108 @@
       </div>
     </section>
 
-    <!-- 8. СЕКЦИЯ БРОНИРОВАНИЯ ПО ТЕЛЕФОНУ (ОБА НОМЕРА + TELEGRAM И ВК) -->
+    <!-- 8. НОВОГОДНИЕ КОРПОРАТИВЫ (АКЦИЯ, АФИША — корпо.jpg) -->
+    <section id="corporate" class="relative py-24 scroll-mt-24 bg-leto-bg border-t border-leto-sand/10 overflow-hidden">
+      <!-- Снежный и световой фон -->
+      <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+        <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[680px] h-[680px] rounded-full bg-leto-neon/[0.07] blur-3xl"></div>
+        <div class="absolute -bottom-28 -right-10 w-[460px] h-[460px] rounded-full bg-leto-sand/[0.05] blur-3xl"></div>
+        <div class="snow-field hidden sm:block">
+          <span class="w-1 h-1" style="left:5%;  animation-duration:17s; animation-delay:-2s;"></span>
+          <span class="w-1.5 h-1.5" style="left:14%; animation-duration:14s; animation-delay:-7s;"></span>
+          <span class="w-1 h-1" style="left:23%; animation-duration:20s; animation-delay:-11s;"></span>
+          <span class="w-1 h-1" style="left:32%; animation-duration:15s; animation-delay:-4s;"></span>
+          <span class="w-1.5 h-1.5" style="left:41%; animation-duration:19s; animation-delay:-14s;"></span>
+          <span class="w-1 h-1" style="left:52%; animation-duration:16s; animation-delay:-9s;"></span>
+          <span class="w-1.5 h-1.5" style="left:61%; animation-duration:13s; animation-delay:-1s;"></span>
+          <span class="w-1 h-1" style="left:71%; animation-duration:21s; animation-delay:-16s;"></span>
+          <span class="w-1 h-1" style="left:82%; animation-duration:18s; animation-delay:-6s;"></span>
+          <span class="w-1.5 h-1.5" style="left:92%; animation-duration:15s; animation-delay:-12s;"></span>
+        </div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+
+          <!-- Афиша акции -->
+          <div class="reveal-on-scroll lg:col-span-5 order-1">
+            <div class="relative mx-auto w-full max-w-[420px] lg:max-w-none group">
+              <div class="absolute -inset-3 rounded-[36px] bg-gradient-to-br from-leto-neon/30 via-leto-sand/15 to-transparent blur-2xl opacity-60 group-hover:opacity-100 transition-opacity duration-700" aria-hidden="true"></div>
+              <button type="button" onclick="openCorpPoster()"
+                class="relative block w-full rounded-[28px] overflow-hidden border border-leto-sand/30 corp-poster-frame shadow-luxe focus:outline-none focus-visible:ring-2 focus-visible:ring-leto-neon focus-visible:ring-offset-2 focus-visible:ring-offset-leto-bg"
+                aria-label="Открыть афишу новогодних корпоративов в полном размере">
+                <img src="корпо.jpg"
+                     alt="Афиша новогодних корпоративов в Гастробаре ЛЕТО, Александров"
+                     loading="lazy" decoding="async"
+                     class="block w-full h-auto object-contain group-hover:scale-[1.02] transition-transform duration-700"
+                     onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='%D0%BA%D0%BE%D1%80%D0%BF%D0%BE.jpg';}" />
+                <span class="absolute inset-x-0 bottom-0 flex items-center justify-center gap-2 py-3.5 bg-gradient-to-t from-black/90 via-black/55 to-transparent text-[10px] uppercase tracking-[0.22em] text-leto-linen">
+                  <svg class="w-3.5 h-3.5 text-leto-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0zM10.5 7.5v6M7.5 10.5h6"/></svg>
+                  <span>Открыть афишу</span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Описание акции -->
+          <div class="reveal-on-scroll lg:col-span-7 order-2">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-leto-neon/10 border border-leto-neon/30 text-leto-neon text-[10px] font-bold uppercase tracking-[0.26em] mb-5">
+              <span aria-hidden="true">❄</span>
+              <span>Новогодний сезон</span>
+            </div>
+
+            <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl text-leto-linen font-normal leading-[1.1] mb-5">
+              Новогодние <span class="italic text-leto-neon">корпоративы</span> там, где лето не заканчивается
+            </h2>
+
+            <p class="text-sm sm:text-base text-leto-sand/80 font-light leading-relaxed max-w-2xl mb-8">
+              Отметьте Новый год всей командой в Гастробаре «ЛЕТО»: панорамный зал кафе для вашей компании. Авторская кухня, банкетное меню и карта напитков собираются под ваш формат и количество гостей.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-9">
+              <div class="p-4 rounded-2xl bg-white/[0.03] border border-leto-sand/15 hover:border-leto-sand/35 transition-colors">
+                <span class="text-[10px] uppercase tracking-[0.22em] text-leto-oak font-bold block mb-1.5">Два пространства</span>
+                <p class="text-xs text-leto-sand/80 font-light leading-relaxed">Зал кафе и белоснежный шатёр с хрустальной люстрой</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white/[0.03] border border-leto-sand/15 hover:border-leto-sand/35 transition-colors">
+                <span class="text-[10px] uppercase tracking-[0.22em] text-leto-oak font-bold block mb-1.5">Банкетное меню</span>
+                <p class="text-xs text-leto-sand/80 font-light leading-relaxed">Сет-меню, горячее и карта напитков под ваш формат</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white/[0.03] border border-leto-sand/15 hover:border-leto-sand/35 transition-colors">
+                <span class="text-[10px] uppercase tracking-[0.22em] text-leto-oak font-bold block mb-1.5">Приватно</span>
+                <p class="text-xs text-leto-sand/80 font-light leading-relaxed">Отдельная территория и персональный сервис</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white/[0.03] border border-leto-sand/15 hover:border-leto-sand/35 transition-colors">
+                <span class="text-[10px] uppercase tracking-[0.22em] text-leto-oak font-bold block mb-1.5">Ваша дата</span>
+                <p class="text-xs text-leto-sand/80 font-light leading-relaxed">Подберём свободный день и обсудим детали</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row flex-wrap gap-3">
+              <a href="tel:+79101773303" class="px-8 py-4 rounded-full bg-leto-olive hover:bg-leto-oliveHover text-leto-linen text-xs font-bold uppercase tracking-[0.16em] text-center border border-leto-sand/30 shadow-soft-glow transition-all active:scale-95">
+                Забронировать дату
+              </a>
+              <a href="https://t.me/gastrobar_leto" target="_blank" rel="noopener" class="px-8 py-4 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-leto-linen text-xs font-bold uppercase tracking-[0.16em] text-center border border-leto-sand/25 backdrop-blur-md transition-all active:scale-95">
+                Написать в Telegram
+              </a>
+              <button type="button" onclick="openCorpPoster()" class="px-8 py-4 rounded-full bg-transparent hover:bg-white/[0.06] text-leto-neon text-xs font-bold uppercase tracking-[0.16em] border border-leto-neon/40 transition-all active:scale-95">
+                Смотреть афишу
+              </button>
+            </div>
+
+            <p class="text-[11px] text-leto-sand/50 font-light leading-relaxed mt-5 max-w-xl">
+              Стоимость, депозит и состав банкетного меню рассчитываются индивидуально под количество гостей — уточните у администратора по телефонам
+              <a href="tel:+79101773303" class="text-leto-sand/80 hover:text-leto-neon transition-colors whitespace-nowrap">+7 (910) 177-33-03</a>
+              и
+              <a href="tel:+79101733303" class="text-leto-sand/80 hover:text-leto-neon transition-colors whitespace-nowrap">+7 (910) 173-33-03</a>.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. СЕКЦИЯ БРОНИРОВАНИЯ ПО ТЕЛЕФОНУ (ОБА НОМЕРА + TELEGRAM И ВК) -->
     <section id="booking" class="py-24 bg-leto-bg border-t border-leto-sand/10">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         
@@ -756,7 +929,7 @@
     </section>
   </main>
 
-  <!-- 9. КОНТАКТЫ, ВАШ ВИДЖЕТ ЯНДЕКС КАРТ И ЮРИДИЧЕСКАЯ ИНФОРМАЦИЯ РФ -->
+  <!-- 10. КОНТАКТЫ, ВАШ ВИДЖЕТ ЯНДЕКС КАРТ И ЮРИДИЧЕСКАЯ ИНФОРМАЦИЯ РФ -->
   <footer id="contacts" class="bg-leto-surface border-t border-leto-sand/15 text-xs text-leto-sand/75">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
       
@@ -868,6 +1041,31 @@
         <button onclick="closeLegalModal()" class="px-6 py-2.5 rounded-full bg-leto-olive text-leto-linen text-xs font-semibold uppercase tracking-wider">
           Закрыть
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ЛАЙТБОКС АФИШИ НОВОГОДНИХ КОРПОРАТИВОВ -->
+  <div id="corp-poster-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="corp-poster-title">
+    <div class="fixed inset-0 bg-black/90 backdrop-blur-sm" onclick="closeCorpPoster()"></div>
+    <div class="relative z-10 w-full max-w-3xl max-h-[92vh] flex flex-col rounded-3xl border border-leto-sand/25 bg-leto-surface shadow-luxe overflow-hidden">
+      <div class="flex items-center justify-between gap-4 px-4 sm:px-6 py-3 border-b border-white/10">
+        <h3 id="corp-poster-title" class="font-serif text-base sm:text-xl text-leto-neon truncate">Новогодние корпоративы</h3>
+        <button type="button" data-corp-poster-close onclick="closeCorpPoster()" class="shrink-0 p-2 text-leto-sand hover:text-white rounded-full border border-white/10 transition-colors" aria-label="Закрыть афишу">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="overflow-y-auto overscroll-contain bg-[#0B0C0A] p-2 sm:p-3">
+        <img src="корпо.jpg"
+             alt="Афиша новогодних корпоративов в Гастробаре ЛЕТО, Александров"
+             class="block w-full h-auto rounded-2xl"
+             onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='%D0%BA%D0%BE%D1%80%D0%BF%D0%BE.jpg';}" />
+      </div>
+      <div class="px-4 sm:px-6 py-3 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <span class="text-[10px] uppercase tracking-[0.22em] text-leto-sand/60">Афиша акции</span>
+        <a href="tel:+79101773303" class="w-full sm:w-auto px-6 py-2.5 rounded-full bg-leto-olive hover:bg-leto-oliveHover text-leto-linen text-[11px] font-semibold uppercase tracking-[0.16em] text-center border border-leto-sand/25 transition-all active:scale-95">
+          Забронировать: +7 (910) 177-33-03
+        </a>
       </div>
     </div>
   </div>
@@ -1188,9 +1386,58 @@
       document.getElementById('cookie-banner').classList.add('hidden');
     }
 
+    // ❄ НОВОГОДНИЕ КОРПОРАТИВЫ: лайтбокс афиши и мягкое появление блока при скролле
+    let corpPosterOpener = null;
+
+    function openCorpPoster() {
+      const modal = document.getElementById('corp-poster-modal');
+      if (!modal) return;
+      corpPosterOpener = document.activeElement;
+      modal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      const closeBtn = modal.querySelector('[data-corp-poster-close]');
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeCorpPoster() {
+      const modal = document.getElementById('corp-poster-modal');
+      if (!modal || modal.classList.contains('hidden')) return;
+      modal.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+      if (corpPosterOpener && typeof corpPosterOpener.focus === 'function') corpPosterOpener.focus();
+    }
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape') return;
+      const poster = document.getElementById('corp-poster-modal');
+      if (poster && !poster.classList.contains('hidden')) { closeCorpPoster(); return; }
+      const legal = document.getElementById('legal-modal');
+      if (legal && !legal.classList.contains('hidden')) closeLegalModal();
+    });
+
+    function initRevealOnScroll() {
+      const targets = document.querySelectorAll('#corporate .reveal-on-scroll');
+      if (!targets.length) return;
+      document.documentElement.classList.add('js-reveal');
+      if (!('IntersectionObserver' in window)) {
+        targets.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+      targets.forEach(el => observer.observe(el));
+    }
+
     renderMenuSpread();
     updateWorkingStatus();
     initCookieBanner();
+    initRevealOnScroll();
   </script>
 </body>
 </html>
