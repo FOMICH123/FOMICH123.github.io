@@ -91,13 +91,19 @@
     "openingHoursSpecification": [
       {
         "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"],
         "opens": "11:00",
         "closes": "20:00"
       },
       {
         "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Saturday", "Sunday"],
+        "dayOfWeek": ["Friday", "Saturday"],
+        "opens": "12:00",
+        "closes": "23:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Sunday"],
         "opens": "12:00",
         "closes": "21:00"
       }
@@ -292,7 +298,7 @@
       <div class="flex items-center gap-3 flex-wrap">
         <span class="inline-flex items-center gap-2 text-leto-linen font-medium">
           <span id="live-status-dot" class="w-2 h-2 rounded-full bg-leto-neon animate-pulse"></span>
-          <span id="live-status-text">Будни: 11:00–20:00 • Выходные: 12:00–21:00</span>
+          <span id="live-status-text">Пн–Чт: 11:00–20:00 • Пт, Сб: 12:00–23:00 • Вс: 12:00–21:00</span>
         </span>
         <span class="text-leto-sand/20 hidden md:inline">•</span>
         <a href="#contacts" class="hidden md:inline text-leto-sand/80 hover:text-leto-neon transition-colors">
@@ -422,7 +428,7 @@
         <div class="mt-16 pt-8 border-t border-leto-sand/15 grid grid-cols-1 sm:grid-cols-3 gap-6 text-xs w-full max-w-4xl">
           <div class="flex flex-col items-center">
             <span class="uppercase tracking-[0.25em] text-[10px] text-leto-oak font-bold mb-1">Режим работы</span>
-            <span class="font-serif text-lg text-leto-linen">Будни 11–20 • Выходные 12–21</span>
+            <span class="font-serif text-lg text-leto-linen">Пн–Чт 11–20 • Пт, Сб 12–23 • Вс 12–21</span>
           </div>
           <div class="flex flex-col items-center sm:border-x border-leto-sand/15 px-4">
             <span class="uppercase tracking-[0.25em] text-[10px] text-leto-oak font-bold mb-1">Адрес</span>
@@ -734,7 +740,7 @@
                   <div class="p-3.5 rounded-2xl bg-leto-bg/60 border border-white/5">✓ Панорамные окна</div>
                   <div class="p-3.5 rounded-2xl bg-leto-bg/60 border border-white/5">✓ Уютный свет и климат</div>
                   <div class="p-3.5 rounded-2xl bg-leto-bg/60 border border-white/5">✓ Кухня и карта напитков</div>
-                  <div class="p-3.5 rounded-2xl bg-leto-bg/60 border border-white/5">✓ Будни 11–20, Вых 12–21</div>
+                  <div class="p-3.5 rounded-2xl bg-leto-bg/60 border border-white/5">✓ Пн–Чт 11–20, Пт–Сб 12–23, Вс 12–21</div>
                 </div>
               </div>
             </div>
@@ -898,8 +904,9 @@
                 Позвоните нам по любому из номеров, чтобы забронировать столик в зале Кафе, обсудить банкетное меню или арендовать Летний Шатёр под ваше торжество.
               </p>
               <div class="pt-2 flex flex-wrap items-center gap-6 text-xs text-leto-bg/80">
-                <div><b class="text-leto-bg">Будни:</b> 11:00 — 20:00</div>
-                <div><b class="text-leto-bg">Выходные:</b> 12:00 — 21:00</div>
+                <div><b class="text-leto-bg">Пн–Чт:</b> 11:00 — 20:00</div>
+                <div><b class="text-leto-bg">Пт, Сб:</b> 12:00 — 23:00</div>
+                <div><b class="text-leto-bg">Вс:</b> 12:00 — 21:00</div>
                 <div><b class="text-leto-bg">Адрес:</b> СНТ Светлый пригород, Центральный проезд, д. 2</div>
               </div>
             </div>
@@ -947,8 +954,9 @@
 
         <div class="space-y-2.5 text-leto-sand/90 text-xs sm:text-sm">
           <p><b class="text-leto-linen">Адрес:</b> Владимирская обл., г. Александров, СНТ Светлый пригород, Центральный проезд, д. 2</p>
-          <p><b class="text-leto-linen">Будни:</b> 11:00 — 20:00</p>
-          <p><b class="text-leto-linen">Выходные:</b> 12:00 — 21:00</p>
+          <p><b class="text-leto-linen">Пн–Чт:</b> 11:00 — 20:00</p>
+          <p><b class="text-leto-linen">Пт, Сб:</b> 12:00 — 23:00</p>
+          <p><b class="text-leto-linen">Вс:</b> 12:00 — 21:00</p>
           <p><b class="text-leto-linen">Телефоны:</b></p>
           <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4 pt-0.5">
             <a href="tel:+79101773303" class="text-leto-neon font-bold text-base hover:underline">+7 (910) 177-33-03</a>
@@ -1312,15 +1320,20 @@
       `;
     }
 
-    // Статус работы: Будни (Пн–Пт) 11:00–20:00, Выходные (Сб–Вс) 12:00–21:00
+    // Статус работы: Пн–Чт 11:00–20:00, Пт–Сб 12:00–23:00, Вс 12:00–21:00
     function updateWorkingStatus() {
       const now = new Date();
-      const day = now.getDay();
+      const day = now.getDay(); // 0 — воскресенье, 6 — суббота
       const mins = now.getHours() * 60 + now.getMinutes();
-      const isWeekend = (day === 0 || day === 6);
-      const openMins = isWeekend ? 12 * 60 : 11 * 60;
-      const closeMins = isWeekend ? 21 * 60 : 20 * 60;
-      const closeStr = isWeekend ? '21:00' : '20:00';
+
+      let openMins, closeMins, closeStr;
+      if (day >= 1 && day <= 4) {           // Пн–Чт
+        openMins = 11 * 60; closeMins = 20 * 60; closeStr = '20:00';
+      } else if (day === 5 || day === 6) {  // Пт, Сб
+        openMins = 12 * 60; closeMins = 23 * 60; closeStr = '23:00';
+      } else {                              // Вс
+        openMins = 12 * 60; closeMins = 21 * 60; closeStr = '21:00';
+      }
 
       const dot = document.getElementById('live-status-dot');
       const txt = document.getElementById('live-status-text');
@@ -1328,10 +1341,10 @@
 
       if (mins >= openMins && mins < closeMins) {
         dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
-        txt.innerText = `Сейчас открыто (до ${closeStr}) • Будни 11–20, Выходные 12–21`;
+        txt.innerText = `Сейчас открыто (до ${closeStr}) • Пн–Чт 11–20, Пт–Сб 12–23, Вс 12–21`;
       } else {
         dot.className = 'w-2 h-2 rounded-full bg-leto-neon';
-        txt.innerText = `Будни: 11:00–20:00 • Выходные: 12:00–21:00`;
+        txt.innerText = `Пн–Чт: 11:00–20:00 • Пт, Сб: 12:00–23:00 • Вс: 12:00–21:00`;
       }
     }
 
