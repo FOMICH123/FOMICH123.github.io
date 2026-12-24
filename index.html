@@ -110,7 +110,7 @@
     ],
     "sameAs": [
       "https://vk.ru/club242916118",
-      "https://t.me/gostdvorterem33"
+      "https://t.me/gastrobar_leto"
     ],
     "acceptsReservations": "True"
   }
@@ -247,12 +247,32 @@
 
     @media (prefers-reduced-motion: reduce) {
       .snow-field span { animation: none; opacity: 0; }
+      .review-card { animation: none; }
       html.js-reveal .reveal-on-scroll,
       html.js-reveal .reveal-on-scroll.is-visible {
         opacity: 1;
         transform: none;
         transition: none;
       }
+    }
+    /* ⭐ ОТЗЫВЫ: обрезка длинных текстов и раскрытие по кнопке */
+    @keyframes review-in {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: none; }
+    }
+    .review-card {
+      animation: review-in 0.55s ease both;
+    }
+    .review-text {
+      display: -webkit-box;
+      -webkit-line-clamp: 7;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .review-text.expanded {
+      display: block;
+      -webkit-line-clamp: unset;
+      overflow: visible;
     }
   </style>
 </head>
@@ -310,7 +330,7 @@
         <div class="hidden xl:flex items-center gap-3 text-leto-sand/80">
           <a href="https://vk.ru/club242916118" target="_blank" rel="noopener" class="hover:text-leto-neon transition-colors font-medium">ВКонтакте</a>
           <span class="text-leto-sand/20">•</span>
-          <a href="https://t.me/gostdvorterem33" target="_blank" rel="noopener" class="hover:text-leto-neon transition-colors font-medium">Telegram</a>
+          <a href="https://t.me/gastrobar_leto" target="_blank" rel="noopener" class="hover:text-leto-neon transition-colors font-medium">Telegram</a>
           <span class="text-leto-sand/20">|</span>
         </div>
         <a href="tel:+79101773303" class="text-leto-linen font-semibold hover:text-leto-neon transition-colors flex items-center gap-1.5 tracking-wide">
@@ -338,7 +358,7 @@
       </a>
 
       <!-- Меню -->
-      <nav class="hidden lg:flex items-center gap-5 xl:gap-8 text-[10px] xl:text-[11px] font-medium tracking-[0.12em] xl:tracking-[0.18em] uppercase text-leto-sand/80" aria-label="Основная навигация">
+      <nav class="hidden lg:flex items-center gap-4 xl:gap-7 text-[10px] xl:text-[11px] font-medium tracking-[0.12em] xl:tracking-[0.18em] uppercase text-leto-sand/80" aria-label="Основная навигация">
         <a href="#atmosphere" class="hover:text-leto-neon transition-colors">Атмосфера</a>
         <a href="#menu-section" onclick="switchMenuSheet('kitchen')" class="hover:text-leto-neon transition-colors">Меню кухни</a>
         <a href="#menu-section" onclick="switchMenuSheet('bar')" class="text-leto-neon hover:text-white transition-colors">Напитки</a>
@@ -346,6 +366,7 @@
         <a href="#corporate" class="text-leto-neon hover:text-white transition-colors inline-flex items-center gap-1.5">
           <span aria-hidden="true">❄</span><span>Корпоративы</span>
         </a>
+        <a href="#reviews" class="hover:text-leto-neon transition-colors">Отзывы</a>
         <a href="#contacts" class="hover:text-leto-neon transition-colors">Контакты</a>
       </nav>
 
@@ -373,11 +394,12 @@
       <a href="#menu-section" onclick="switchMenuSheet('kitchen'); toggleMobileNav()" class="block py-1 text-leto-neon font-semibold">Меню кухни</a>
       <a href="#menu-section" onclick="switchMenuSheet('bar'); toggleMobileNav()" class="block py-1 text-leto-neon font-semibold">Напитки</a>
       <a href="#spaces" onclick="toggleMobileNav()" class="block py-1 hover:text-white">Кафе и Шатёр</a>
+      <a href="#reviews" onclick="toggleMobileNav()" class="block py-1 hover:text-white">Отзывы гостей</a>
       <a href="tel:+79101773303" class="block py-1 text-white font-bold">Позвонить: +7 (910) 177-33-03</a>
       <a href="tel:+79101733303" class="block py-1 text-white font-bold">Позвонить: +7 (910) 173-33-03</a>
       <div class="pt-3 border-t border-white/10 flex gap-4">
         <a href="https://vk.ru/club242916118" target="_blank" rel="noopener" class="text-leto-neon">ВКонтакте</a>
-        <a href="https://t.me/gostdvorterem33" target="_blank" rel="noopener" class="text-leto-neon">Telegram</a>
+        <a href="https://t.me/gastrobar_leto" target="_blank" rel="noopener" class="text-leto-neon">Telegram</a>
       </div>
     </div>
   </header>
@@ -884,7 +906,87 @@
       </div>
     </section>
 
-    <!-- 9. СЕКЦИЯ БРОНИРОВАНИЯ ПО ТЕЛЕФОНУ (ОБА НОМЕРА + TELEGRAM И ВК) -->
+    <!-- 9. ОТЗЫВЫ ГОСТЕЙ С ЯНДЕКС КАРТ -->
+    <section id="reviews" class="py-24 scroll-mt-24 bg-leto-surface border-t border-leto-sand/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-12">
+          <div class="lg:col-span-7">
+            <div class="flex items-center gap-3 text-leto-oak mb-3">
+              <svg class="w-8 h-5"><use href="#sun-emblem"></use></svg>
+              <span class="text-[11px] uppercase tracking-[0.3em] font-semibold">Нам доверяют</span>
+            </div>
+            <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl text-leto-linen font-normal leading-[1.12]">
+              Отзывы гостей <span class="italic text-leto-sand">о «ЛЕТО»</span>
+            </h2>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="text-sm text-leto-sand/75 font-light leading-relaxed">
+              Настоящие оценки и впечатления с Яндекс Карт — мы их не редактируем и не удаляем. Почитать все и оставить свой отзыв можно на карточке гастробара.
+            </p>
+          </div>
+        </div>
+
+        <!-- Сводка рейтинга -->
+        <div class="rounded-[28px] border border-leto-sand/20 bg-leto-card p-6 sm:p-8 mb-10 flex flex-col lg:flex-row lg:items-center justify-between gap-7 shadow-luxe">
+          <div class="flex items-center gap-5 sm:gap-7">
+            <div class="text-center shrink-0">
+              <div id="reviews-rating" class="font-serif text-5xl sm:text-6xl text-leto-neon leading-none">4,8</div>
+              <div class="text-[10px] uppercase tracking-[0.22em] text-leto-sand/45 mt-2">из 5</div>
+            </div>
+
+            <div class="space-y-2.5 min-w-0">
+              <div id="reviews-stars" class="relative inline-block align-middle" role="img" aria-label="Средняя оценка 4,8 из 5 по данным Яндекс Карт">
+                <div class="flex gap-1 text-leto-sand/20" aria-hidden="true">
+                  <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.95 6.02 6.64.92-4.8 4.66 1.15 6.6L12 17.6l-5.94 3.1 1.15-6.6-4.8-4.66 6.64-.92z"/></svg>
+                  <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.95 6.02 6.64.92-4.8 4.66 1.15 6.6L12 17.6l-5.94 3.1 1.15-6.6-4.8-4.66 6.64-.92z"/></svg>
+                  <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.95 6.02 6.64.92-4.8 4.66 1.15 6.6L12 17.6l-5.94 3.1 1.15-6.6-4.8-4.66 6.64-.92z"/></svg>
+                  <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.95 6.02 6.64.92-4.8 4.66 1.15 6.6L12 17.6l-5.94 3.1 1.15-6.6-4.8-4.66 6.64-.92z"/></svg>
+                  <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.95 6.02 6.64.92-4.8 4.66 1.15 6.6L12 17.6l-5.94 3.1 1.15-6.6-4.8-4.66 6.64-.92z"/></svg>
+                </div>
+                <div id="reviews-stars-fill" class="absolute inset-y-0 left-0 overflow-hidden" style="width:96%" aria-hidden="true">
+                  <div class="flex gap-1 w-max text-leto-neon">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.95 6.02 6.64.92-4.8 4.66 1.15 6.6L12 17.6l-5.94 3.1 1.15-6.6-4.8-4.66 6.64-.92z"/></svg>
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.95 6.02 6.64.92-4.8 4.66 1.15 6.6L12 17.6l-5.94 3.1 1.15-6.6-4.8-4.66 6.64-.92z"/></svg>
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.95 6.02 6.64.92-4.8 4.66 1.15 6.6L12 17.6l-5.94 3.1 1.15-6.6-4.8-4.66 6.64-.92z"/></svg>
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.95 6.02 6.64.92-4.8 4.66 1.15 6.6L12 17.6l-5.94 3.1 1.15-6.6-4.8-4.66 6.64-.92z"/></svg>
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.95 6.02 6.64.92-4.8 4.66 1.15 6.6L12 17.6l-5.94 3.1 1.15-6.6-4.8-4.66 6.64-.92z"/></svg>
+                  </div>
+                </div>
+              </div>
+              <p id="reviews-counts" class="text-xs text-leto-sand/70 leading-relaxed">16 отзывов • 22 оценки на Яндекс Картах</p>
+              <p class="flex items-center gap-2 text-[10px] uppercase tracking-[0.18em] text-leto-sand/40 leading-none">
+                <span id="reviews-dot" class="w-1.5 h-1.5 rounded-full bg-leto-sand/40 shrink-0"></span>
+                <span id="reviews-updated">по данным на декабрь 2026 г.</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+            <a href="https://yandex.ru/maps/org/gastrobar_leto/222354954982/reviews/?ll=38.758487%2C56.404728&z=17"
+               target="_blank" rel="noopener"
+               class="px-7 py-3.5 rounded-full bg-leto-olive hover:bg-leto-oliveHover text-leto-linen text-[11px] font-bold uppercase tracking-[0.16em] text-center border border-leto-sand/25 transition-all active:scale-95">
+              Все отзывы на Яндекс Картах
+            </a>
+            <a href="https://yandex.ru/maps/org/gastrobar_leto/222354954982/reviews/?add-review"
+               target="_blank" rel="noopener"
+               class="px-7 py-3.5 rounded-full bg-white/[0.05] hover:bg-white/[0.12] text-leto-linen text-[11px] font-bold uppercase tracking-[0.16em] text-center border border-leto-sand/25 transition-all active:scale-95">
+              Оставить отзыв
+            </a>
+          </div>
+        </div>
+
+        <!-- Карточки отзывов: заполняются скриптом (данные из reviews-data.js) -->
+        <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+        <p class="text-[11px] text-leto-sand/45 font-light leading-relaxed mt-7 max-w-3xl">
+          Отзывы опубликованы гостями гастробара на Яндекс Картах. Показаны последние отзывы; полный список, актуальный рейтинг и возможность оставить свой отзыв — по ссылке на Яндекс Карты.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- 10. СЕКЦИЯ БРОНИРОВАНИЯ ПО ТЕЛЕФОНУ (ОБА НОМЕРА + TELEGRAM И ВК) -->
     <section id="booking" class="py-24 bg-leto-bg border-t border-leto-sand/10">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         
@@ -921,7 +1023,7 @@
                 <span>+7 (910) 173-33-03</span>
               </a>
               <div class="grid grid-cols-2 gap-3 pt-1">
-                <a href="https://t.me/gostdvorterem33" target="_blank" rel="noopener" class="py-3.5 px-4 rounded-2xl bg-white hover:bg-leto-bg hover:text-leto-linen text-leto-bg font-semibold text-xs uppercase tracking-wider text-center border border-leto-bg/15 transition-all">
+                <a href="https://t.me/gastrobar_leto" target="_blank" rel="noopener" class="py-3.5 px-4 rounded-2xl bg-white hover:bg-leto-bg hover:text-leto-linen text-leto-bg font-semibold text-xs uppercase tracking-wider text-center border border-leto-bg/15 transition-all">
                   Telegram
                 </a>
                 <a href="https://vk.ru/club242916118" target="_blank" rel="noopener" class="py-3.5 px-4 rounded-2xl bg-white hover:bg-leto-bg hover:text-leto-linen text-leto-bg font-semibold text-xs uppercase tracking-wider text-center border border-leto-bg/15 transition-all">
@@ -936,7 +1038,7 @@
     </section>
   </main>
 
-  <!-- 10. КОНТАКТЫ, ВАШ ВИДЖЕТ ЯНДЕКС КАРТ И ЮРИДИЧЕСКАЯ ИНФОРМАЦИЯ РФ -->
+  <!-- 11. КОНТАКТЫ, ВАШ ВИДЖЕТ ЯНДЕКС КАРТ И ЮРИДИЧЕСКАЯ ИНФОРМАЦИЯ РФ -->
   <footer id="contacts" class="bg-leto-surface border-t border-leto-sand/15 text-xs text-leto-sand/75">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
       
@@ -968,7 +1070,7 @@
           <a href="tel:+79101773303" class="px-5 py-3 bg-leto-olive hover:bg-leto-oliveHover rounded-full border border-leto-sand/25 text-xs font-semibold text-leto-linen tracking-wider uppercase transition-all">
             Позвонить
           </a>
-          <a href="https://t.me/gostdvorterem33" target="_blank" rel="noopener" class="px-5 py-3 bg-leto-bg hover:bg-leto-card rounded-full border border-leto-sand/25 text-xs font-semibold text-leto-linen tracking-wider uppercase transition-all flex items-center gap-2">
+          <a href="https://t.me/gastrobar_leto" target="_blank" rel="noopener" class="px-5 py-3 bg-leto-bg hover:bg-leto-card rounded-full border border-leto-sand/25 text-xs font-semibold text-leto-linen tracking-wider uppercase transition-all flex items-center gap-2">
             <svg class="w-4 h-4 text-leto-neon" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
             <span>Telegram</span>
           </a>
@@ -1077,6 +1179,9 @@
       </div>
     </div>
   </div>
+
+  <!-- ЖИВЫЕ ОТЗЫВЫ: reviews-data.js пересобирается GitHub Actions (.github/workflows/update-reviews.yml) -->
+  <script src="reviews-data.js"></script>
 
   <!-- СКРИПТ МЕНЮ КУХНИ, ОБНОВЛЁННОЙ КАРТЫ НАПИТКОВ И ЧАСОВ РАБОТЫ -->
   <script>
@@ -1447,10 +1552,172 @@
       targets.forEach(el => observer.observe(el));
     }
 
+    // ⭐ ОТЗЫВЫ С ЯНДЕКС КАРТ (организация 222354954982).
+    // reviews-data.js обновляется автоматически на GitHub (Actions, раз в 6 часов).
+    // Блок ниже — резервный набор на случай, если файла нет или Яндекс недоступен.
+    const REVIEWS_FALLBACK = {
+      rating: '4,8',
+      ratingValue: 4.8,
+      countsLabel: '16 отзывов • 22 оценки',
+      updatedLabel: 'по данным на декабрь 2026 г.',
+      reviews: [
+      {
+        name: 'Ольга Красавина',
+        date: '19 декабря',
+        stars: 5,
+        text: 'Фантастически вкусная кухня. Интересная подача. Вежливые официанты. Обалденный салат из хрустящих баклажанов, шедевральный шоколадный фондан. Но рис к Том Яму лучше бы подавать отдельно:) Шеф повару круглая пятёрка!'
+      },
+      {
+        name: 'Anait K',
+        date: '7 декабря',
+        stars: 5,
+        text: 'Очень приятное место. Красивая локация: за окнами березовая роща. Концепция кафе продумана до мелочей, от не скользящей зимой входной зоны, живых цветов на столиках до оснащения туалетной комнаты. Вкусная еда и лимонады для «экспериментаторов».) Время ожидания блюд минимально, а общение с персоналом приятно. Нам очень понравилось место, будем заезжать еще и рекомендовать другим.)))'
+      },
+      {
+        name: 'Кира',
+        date: '3 декабря',
+        stars: 5,
+        text: 'Посетила гастробар «Лето» и осталась в полном восторге! Это то самое место, где хочется задержаться подольше. Атмосфера очень уютная и стильная, но отдельное спасибо хочу сказать команде за сервис. Обслуживание было на высшем уровне: официанты внимательные, ненавязчивые и действительно разбираются в меню. Чувствуется, что людям не всё равно. Главным открытием вечера стал Бефстроганов. Это не просто «мясо с подливкой», а настоящий гастрономический шедевр! Мясо невероятно нежное, тает во рту, соус бархатистый, с идеальным балансом вкуса, а гарнир отлично дополняет блюдо. Видно, что шеф-повар вкладывает душу. Обязательно вернусь сюда снова. Рекомендую всем, кто ценит вкусную еду и теплый прием!'
+      },
+      {
+        name: 'Наталья Жирнова',
+        date: '21 ноября',
+        stars: 5,
+        text: 'Атмосферное место, камерная обстановка, тихая расслабляющая музыка, способствующая к приятной беседе. Блюда и напитки на высшем уровне. Рекомендую!!!'
+      },
+      {
+        name: 'Инесса Ф.',
+        date: '13 ноября',
+        stars: 5,
+        text: 'Недавно открыли для себя этот гастробар — и остались в полном восторге! Заведение впечатлило не только приятной атмосферой, но и потрясающей кухней. С первых минут чувствуется забота о гостях: приветливый персонал, быстрая подача меню, ненавязчивые рекомендации от официанта. Интерьер стильный и уютный — приглушённый свет, мягкие кресла, приятная музыка. Отличное место как для романтического ужина, так и для встречи с друзьями. Что пробовали (и это восторг!): 1. Тигровые креветки с авокадо и шпинатом. Это просто идеальное сочетание! Крупные, сочные, слегка обжаренные креветки, нежнейшее авокадо, шпинат и пикантный соус с кунжутом. Вкус сбалансированный, освежающий, специи не перебивают морепродукты, а подчеркивают их. 2. Паста с лососем и тобико в розовом соусе. Очень сытное и невероятно вкусное горячее. Паста аль денте, нежный сливочный соус, щедрая порция лосося и много сыра. Для любителей морепродуктов и сливочных соусов — идеально! Прекрасное место, чтобы вкусно поужинать и приятно провести время. Порции достойные, качество ингредиентов на высоте. Обязательно вернемся, чтобы попробовать остальные позиции из меню!'
+      }
+      ]
+    };
+
+    let reviewsState = REVIEWS_FALLBACK;
+
+    function escapeHtml(value) {
+      return String(value == null ? '' : value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function reviewInitials(name) {
+      return name.trim().split(/\s+/).slice(0, 2).map(function (word) {
+        return word.charAt(0).toUpperCase();
+      }).join('');
+    }
+
+    function reviewStarsHtml(stars) {
+      const value = Number(stars);
+      if (!value || value < 1 || value > 5) return '';
+
+      const star = '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.95 6.02 6.64.92-4.8 4.66 1.15 6.6L12 17.6l-5.94 3.1 1.15-6.6-4.8-4.66 6.64-.92z"/></svg>';
+      let html = '<div class="flex items-center gap-0.5 mb-2.5" aria-label="Оценка ' + value + ' из 5">';
+
+      for (let i = 1; i <= 5; i++) {
+        html += '<span class="' + (i <= value ? 'text-leto-neon' : 'text-leto-sand/15') + '">' + star + '</span>';
+      }
+
+      return html + '</div>';
+    }
+
+    function renderReviewsSummary(state) {
+      const ratingEl = document.getElementById('reviews-rating');
+      const starsEl = document.getElementById('reviews-stars');
+      const fillEl = document.getElementById('reviews-stars-fill');
+      const countsEl = document.getElementById('reviews-counts');
+      const updatedEl = document.getElementById('reviews-updated');
+      const dotEl = document.getElementById('reviews-dot');
+
+      if (ratingEl) ratingEl.innerText = state.rating;
+
+      if (starsEl) {
+        starsEl.setAttribute('aria-label', 'Средняя оценка ' + state.rating + ' из 5 по данным Яндекс Карт');
+      }
+
+      if (fillEl) {
+        const percent = Math.max(0, Math.min(100, (Number(state.ratingValue) / 5) * 100));
+        fillEl.style.width = percent + '%';
+      }
+
+      if (countsEl) {
+        countsEl.innerText = state.countsLabel + ' на Яндекс Картах';
+      }
+
+      if (updatedEl) {
+        updatedEl.innerText = state.live
+          ? 'обновлено ' + state.updatedLabel
+          : (state.updatedLabel || 'по данным на декабрь 2026 г.');
+      }
+
+      if (dotEl) {
+        dotEl.className = state.live
+          ? 'w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0'
+          : 'w-1.5 h-1.5 rounded-full bg-leto-sand/40 shrink-0';
+      }
+    }
+
+    function renderReviews(state) {
+      const grid = document.getElementById('reviews-grid');
+      if (!grid) return;
+
+      const data = state || reviewsState || REVIEWS_FALLBACK;
+      const list = (Array.isArray(data.reviews) && data.reviews.length) ? data.reviews : REVIEWS_FALLBACK.reviews;
+
+      grid.innerHTML = list.map(function (review, index) {
+        return `
+          <article class="review-card bg-leto-card rounded-[24px] border border-leto-sand/15 hover:border-leto-sand/35 transition-colors p-6 flex flex-col shadow-luxe" style="animation-delay:${index * 70}ms">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-10 h-10 shrink-0 rounded-full bg-leto-olive/30 border border-leto-sand/25 text-leto-sand font-serif text-base flex items-center justify-center" aria-hidden="true">${escapeHtml(reviewInitials(review.name))}</span>
+              <div class="min-w-0">
+                <p class="text-sm text-leto-linen font-medium truncate">${escapeHtml(review.name)}</p>
+                <p class="text-[11px] text-leto-sand/45 mt-0.5">${escapeHtml(review.date)} · Яндекс Карты</p>
+              </div>
+            </div>
+            ${reviewStarsHtml(review.stars)}
+            <p class="review-text text-xs sm:text-[13px] text-leto-sand/80 font-light leading-relaxed">${escapeHtml(review.text)}</p>
+            <button type="button" onclick="toggleReview(this)" aria-expanded="false" class="review-more hidden mt-3 self-start text-[10px] uppercase tracking-[0.18em] text-leto-neon hover:text-white transition-colors">Читать полностью</button>
+          </article>
+        `;
+      }).join('');
+
+      // Кнопку «Читать полностью» показываем только у текстов, которые не поместились
+      grid.querySelectorAll('.review-text').forEach(function (textEl) {
+        const btn = textEl.nextElementSibling;
+        if (btn && textEl.scrollHeight > textEl.clientHeight + 2) btn.classList.remove('hidden');
+      });
+    }
+
+    // Данные отзывов: reviews-data.js пересобирается GitHub Actions раз в 6 часов
+    // (.github/workflows/update-reviews.yml). Файла нет или он битый — показываем набор выше.
+    function pickReviewsData() {
+      const live = window.LETO_REVIEWS;
+      if (live && live.ok === true && Array.isArray(live.reviews) && live.reviews.length) {
+        live.live = true;
+        return live;
+      }
+      return REVIEWS_FALLBACK;
+    }
+
+    function toggleReview(btn) {
+      const text = btn.previousElementSibling;
+      if (!text) return;
+      const expanded = text.classList.toggle('expanded');
+      btn.innerText = expanded ? 'Свернуть' : 'Читать полностью';
+      btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    }
+
     renderMenuSpread();
     updateWorkingStatus();
     initCookieBanner();
     initRevealOnScroll();
+    reviewsState = pickReviewsData();
+    renderReviewsSummary(reviewsState);
+    renderReviews(reviewsState);
   </script>
 </body>
 </html>
