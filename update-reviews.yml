@@ -1,0 +1,38 @@
+name: Обновление отзывов с Яндекс Карт
+
+on:
+  # Каждые 6 часов (время UTC). GitHub может задержать запуск на несколько минут.
+  schedule:
+    - cron: '17 */6 * * *'
+  # Кнопка «Run workflow» во вкладке Actions — чтобы обновить вручную
+  workflow_dispatch:
+
+concurrency:
+  group: update-reviews
+  cancel-in-progress: false
+
+# Нужно право коммитить reviews-data.js обратно в репозиторий
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Клонировать репозиторий
+        uses: actions/checkout@v4
+
+      - name: Забрать отзывы с Яндекс Карт
+        run: python3 scripts/fetch_reviews.py
+
+      - name: Закоммитить, если отзывы изменились
+        run: |
+          git add reviews-data.js
+          if git diff --cached --quiet; then
+            echo "Отзывы не изменились — коммит не нужен"
+            exit 0
+          fi
+          git config user.name "leto-reviews-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -m "Обновление отзывов с Яндекс Карт"
+          git push
