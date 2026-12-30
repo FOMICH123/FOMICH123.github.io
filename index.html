@@ -1590,7 +1590,7 @@
       rating: '4,8',
       ratingValue: 4.8,
       countsLabel: '16 отзывов • 22 оценки',
-      updatedLabel: 'по данным на декабрь 2026 г.',
+      updatedLabel: 'декабрь 2026 г.',
       reviews: [
       {
         name: 'Ольга Красавина',
@@ -1680,15 +1680,11 @@
       }
 
       if (updatedEl) {
-        updatedEl.innerText = state.live
-          ? 'обновлено ' + state.updatedLabel
-          : (state.updatedLabel || 'по данным на декабрь 2026 г.');
+        updatedEl.innerText = 'по данным на ' + (state.updatedLabel || 'декабрь 2026 г.');
       }
 
       if (dotEl) {
-        dotEl.className = state.live
-          ? 'w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0'
-          : 'w-1.5 h-1.5 rounded-full bg-leto-sand/40 shrink-0';
+        dotEl.className = 'w-1.5 h-1.5 rounded-full bg-leto-sand/40 shrink-0';
       }
     }
 
@@ -1723,13 +1719,12 @@
       });
     }
 
-    // Данные отзывов: reviews-data.js пересобирается GitHub Actions раз в 6 часов
-    // (.github/workflows/update-reviews.yml). Файла нет или он битый — показываем набор выше.
+    // Отзывы — статичный снимок с Яндекс Карт: берём из reviews-data.js,
+    // а если файла нет или он битый — из встроенного набора ниже.
     function pickReviewsData() {
-      const live = window.LETO_REVIEWS;
-      if (live && live.ok === true && Array.isArray(live.reviews) && live.reviews.length) {
-        live.live = true;
-        return live;
+      const data = window.LETO_REVIEWS;
+      if (data && data.ok === true && Array.isArray(data.reviews) && data.reviews.length) {
+        return data;
       }
       return REVIEWS_FALLBACK;
     }
